@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model PlantSpeciesGuide {
+  id                     Int      @id @default(autoincrement())
+  slug                   String   @unique
+  commonName             String
+  scientificName         String
+  category               String
+  wateringFrequencyDays  Int
+  sunlight               String
+  soilType               String
+  fertilizingFrequency   String
+  careSummary            String
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@index([commonName])
+  @@index([category])
+}
+
+model WeatherAdviceCache {
+  id             Int      @id @default(autoincrement())
+  cityKey        String   @unique
+  cityName       String
+  temperatureC   Float
+  humidityPct    Int
+  precipitationMm Float
+  conditionLabel String
+  wateringAdvice String
+  fetchedAt      DateTime @default(now())
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

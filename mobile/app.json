@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "Verdant",
+    "slug": "verdant-plant-care",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "verdant",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.verdant.plantcare",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Take photos of your plants to save them in your local garden journal.",
+        "NSPhotoLibraryUsageDescription": "Choose plant photos from your library to store in your offline garden."
+      }
+    },
+    "android": {
+      "package": "com.verdant.plantcare",
+      "permissions": [
+        "RECEIVE_BOOT_COMPLETED",
+        "SCHEDULE_EXACT_ALARM",
+        "POST_NOTIFICATIONS",
+        "CAMERA",
+        "READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-notifications",
+        {
+          "color": "#3f7752"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Verdant to access your photos to attach images to your plants.",
+          "cameraPermission": "Allow Verdant to take photos of your plants."
+        }
+      ],
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
